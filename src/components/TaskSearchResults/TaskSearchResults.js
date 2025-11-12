@@ -7,7 +7,7 @@ import { Text } from '@twilio-paste/core/text';
 import { Stack } from '@twilio-paste/core/stack';
 
 const TaskSearchResults = ({ tasks }) => {
-  if (!tasks || tasks.length === 0) {
+  if (!tasks) {
     return null;
   }
 
@@ -15,9 +15,12 @@ const TaskSearchResults = ({ tasks }) => {
     console.log('[TaskSearchResults] Task clicked:', task);
 
     try {
-      console.log('[TaskSearchResults] Selecting task:', task.taskSid);
+      console.log(
+        '[TaskSearchResults] Selecting task:',
+        task.accepted_reservation_sid
+      );
       Actions.invokeAction('SelectTaskInSupervisor', {
-        sid: task.taskSid,
+        sid: task.accepted_reservation_sid,
       });
     } catch (error) {
       console.error(
@@ -55,14 +58,14 @@ const TaskSearchResults = ({ tasks }) => {
 
           return (
             <Box
-              key={task.taskSid}
+              key={task.task_sid}
               cursor="pointer"
               onClick={() => handleTaskClick(task)}
             >
               <Card padding="space40">
                 <Stack orientation="vertical" spacing="space20">
                   <Text as="div" fontSize="fontSize20" color="colorTextWeak">
-                    Task: {task.taskSid}
+                    Task: {task.task_sid}
                   </Text>
                   {customerName && (
                     <Text as="div" fontWeight="fontWeightBold">

@@ -117,22 +117,12 @@ class TaskQueryService {
         return false;
       });
 
-      // Map to include worker information
-      const tasksWithWorkers = matchingTasks.map((task) => ({
-        taskSid: task.task_sid || task.sid,
-        workerSid: task.worker_sid || task.workerSid,
-        attributes: task.attributes,
-        status: task.assignment_status || task.status,
-        taskChannelUniqueName:
-          task.task_channel_unique_name || task.taskChannelUniqueName,
-      }));
-
       console.log(
         '[TaskQueryService] Found matching tasks:',
-        tasksWithWorkers.length,
-        tasksWithWorkers
+        matchingTasks.length,
+        matchingTasks
       );
-      return tasksWithWorkers;
+      return matchingTasks;
     } catch (error) {
       console.error('[TaskQueryService] Error querying tasks:', error);
       return [];
