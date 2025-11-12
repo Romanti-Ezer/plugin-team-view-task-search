@@ -16,14 +16,12 @@ export default class TeamViewTaskSearchPlugin extends FlexPlugin {
    * @param flex { typeof import('@twilio/flex-ui') }
    */
   async init(flex, manager) {
-    // Add wrapper to TeamsView to include task search functionality
-    flex.TeamsView.Content.addWrapper(
-      (OriginalComponent) => (originalProps) => {
-        return (
-          <TeamsViewEnhanced manager={manager}>
-            <OriginalComponent {...originalProps} />
-          </TeamsViewEnhanced>
-        );
+    // Add search button to TeamsView without affecting layout
+    flex.TeamsView.Content.add(
+      <TeamsViewEnhanced manager={manager} key="teams-view-enhanced" />,
+      {
+        sortOrder: -1,
+        align: 'start',
       }
     );
 

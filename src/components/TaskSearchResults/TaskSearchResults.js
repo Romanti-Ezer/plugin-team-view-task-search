@@ -6,7 +6,7 @@ import { Heading } from '@twilio-paste/core/heading';
 import { Text } from '@twilio-paste/core/text';
 import { Stack } from '@twilio-paste/core/stack';
 
-const TaskSearchResults = ({ tasks }) => {
+const TaskSearchResults = ({ tasks, onTaskSelect }) => {
   if (!tasks) {
     return null;
   }
@@ -22,6 +22,11 @@ const TaskSearchResults = ({ tasks }) => {
       Actions.invokeAction('SelectTaskInSupervisor', {
         sid: task.accepted_reservation_sid,
       });
+
+      // Call the callback to close the modal
+      if (onTaskSelect) {
+        onTaskSelect();
+      }
     } catch (error) {
       console.error(
         '[TaskSearchResults] SelectTaskInSupervisor failed:',
@@ -31,15 +36,7 @@ const TaskSearchResults = ({ tasks }) => {
   };
 
   return (
-    <Box
-      padding="space90"
-      backgroundColor="colorBackgroundBody"
-      borderBottomStyle="solid"
-      borderBottomWidth="borderWidth10"
-      borderBottomColor="colorBorderWeaker"
-      maxHeight="300px"
-      overflowY="auto"
-    >
+    <>
       <Box marginBottom="space30">
         <Heading as="h3" variant="heading40">
           Found {tasks.length} matching task{tasks.length !== 1 ? 's' : ''}
@@ -83,7 +80,7 @@ const TaskSearchResults = ({ tasks }) => {
           );
         })}
       </Stack>
-    </Box>
+    </>
   );
 };
 

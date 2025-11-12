@@ -32,14 +32,7 @@ const TaskSearchBar = ({ onSearchChange }) => {
   };
 
   return (
-    <Box
-      padding="space90"
-      backgroundColor="colorBackgroundBody"
-      borderBottomStyle="solid"
-      borderBottomWidth="borderWidth10"
-      borderBottomColor="colorBorderWeaker"
-      maxWidth="size40"
-    >
+    <>
       <Label htmlFor="task-search-input">Search Tasks</Label>
       <Input
         id="task-search-input"
@@ -50,7 +43,7 @@ const TaskSearchBar = ({ onSearchChange }) => {
         onChange={handleSearchChange}
         insertBefore={<SearchIcon decorative />}
       />
-    </Box>
+    </>
   );
 };
 
